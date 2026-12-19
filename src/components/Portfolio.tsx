@@ -240,7 +240,7 @@ export default function Portfolio() {
 
     <section className="section contact-section page-wrap" id="contact">
       <SectionLabel n="07">CONTACT / NEXT CONVERSATION</SectionLabel>
-      <h2>Let's talk about<br/><em>the hard parts.</em></h2>
+     <h2>Let&apos;s talk about<br/><em>the hard parts.</em></h2>
       <p className="contact-copy">I’m interested in product engineering, backend systems, AI-powered products and teams that care about understanding problems properly.</p>
       <div className="contact-actions">
         <a className="button-primary" href={github} target="_blank" rel="noreferrer"><Github size={17}/> Find me on GitHub <ArrowUpRight size={15}/></a>
