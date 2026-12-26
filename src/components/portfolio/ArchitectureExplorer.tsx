@@ -30,6 +30,7 @@ export default function ArchitectureExplorer() {
       setActive(steps[steps.length - 1]);
       setStatus(result);
       gsap.set(dot, { x: steps[steps.length - 1] * 140 });
+      gsap.set(path, { strokeDashoffset: 560 - steps[steps.length - 1] * 140 });
       return;
     }
     const tl = gsap.timeline({ onComplete: () => setStatus(result) });
