@@ -10,6 +10,7 @@ export default function MotionShell({ children }: { children: ReactNode }) {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const q = gsap.utils.selector(root);
+      gsap.to(q('.reading-progress'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
       gsap.timeline({defaults:{ease:'power3.out'}})
         .from(q('.hero h1 > span'),{y:32,opacity:0,duration:0.95,stagger:0.13})
         .from(q('.hero-intro,.hero-sub,.hero-links'),{y:14,opacity:0,duration:.65,stagger:.08},.35)
