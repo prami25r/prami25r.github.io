@@ -1,0 +1,49 @@
+name: Portfolio quality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/portfolio-quality-and-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify static export
+        run: test -s out/index.html
+      - name: Preserve generated lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-lockfile
+          path: package-lock.json
+      - name: Install browser testing tools
+        run: npm install --no-save --package-lock=false @playwright/test @axe-core/playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: |
+          python3 -m http.server 4173 --directory out > /tmp/portfolio-server.log 2>&1 &
+          npx playwright test --config=tests/playwright.config.ts
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
+      - name: Lighthouse report
+        run: |
+          python3 -m http.server 4174 --directory out > /tmp/lighthouse-server.log 2>&1 &
+          npx lighthouse http://localhost:4174 --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json --quiet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse.json
