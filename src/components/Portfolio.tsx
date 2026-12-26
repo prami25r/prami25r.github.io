@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ArchitectureExplorer from "./portfolio/ArchitectureExplorer";
 import ContributionTimeline from "./portfolio/ContributionTimeline";
+import ProjectArtwork from "./portfolio/ProjectArtwork";
 import {
   ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Sun, Moon,
   Activity, Layers3, Database, Smartphone, Workflow,
@@ -118,6 +119,7 @@ export default function Portfolio() {
 
   return <main className={themeClass}>
     <div className="grain" aria-hidden="true"/>
+    <div className="reading-progress" aria-hidden="true"/>
     <header className="site-header">
       <a href="#top" className="wordmark" aria-label="Pramithi home">pramithi<span>.</span></a>
       <nav className="desktop-nav" aria-label="Main navigation">
@@ -246,6 +248,7 @@ export default function Portfolio() {
         <div className="project-grid">
           {projects.map(p => <article className="project-card" key={p.number}>
             <div className="project-card-top"><span>{p.type}</span><span>{p.number}</span></div>
+            <ProjectArtwork variant={p.number}/>
             <h3>{p.title}</h3><p>{p.description}</p><div className="project-stack">{p.stack}</div>
             <p className="project-note">{p.note}</p>
             <a href={p.href} target="_blank" rel="noreferrer">Inspect repository <ArrowUpRight size={15}/></a>
@@ -258,6 +261,7 @@ export default function Portfolio() {
 
     <section className="section contact-section page-wrap" id="contact">
       <SectionLabel n="07">CONTACT / NEXT CONVERSATION</SectionLabel>
+      <div className="contact-art" aria-hidden="true">↗</div>
      <h2>Let&apos;s talk about<br/><em>the hard parts.</em></h2>
       <p className="contact-copy">I’m interested in product engineering, backend systems, AI-powered products and teams that care about understanding problems properly.</p>
       <div className="contact-actions">
@@ -267,6 +271,6 @@ export default function Portfolio() {
       <p className="fine-print">Email and resume will be added when provided. No placeholder contact details are published.</p>
     </section>
 
-    <footer className="site-footer page-wrap"><a href="#top" className="wordmark">P<span>.</span></a><span>BUILT WITH CURIOSITY · {new Date().getFullYear()}</span><a href={github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></footer>
+    <footer className="site-footer page-wrap"><a href="#top" className="wordmark">pramithi<span>.</span></a><span>BUILT WITH CURIOSITY · {new Date().getFullYear()}</span><a href={github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></footer>
   </main>;
 }
