@@ -36,6 +36,14 @@ const projects = [
 
 const cases = [
   {
+    id: "00", tag: "ORDER FLOW / VALIDATION", title: "Keeping preorder selection consistent",
+    problem: "A customer selecting a future order slot needs the selection to stay consistent across listing, menu and basket, without a discovery filter silently changing the order.",
+    investigation: "Trace the selected slot, store identity and ASAP or preorder mode across screen transitions. Separate the listing filter from the basket's actual order state.",
+    engineering: "Treat the selected order slot as a state invariant; validate available slots and distinguish user selection from initial defaults. Check store changes and closed-store edge cases.",
+    learning: "State ownership is a product decision: a discovery preference must not overwrite a customer's order intent.",
+    status: "Based on described Foodhub preorder work; no internal source, architecture or measured impact disclosed."
+  },
+  {
     id: "01", tag: "PRODUCT DISCOVERY", title: "Making takeaway discovery more useful",
     problem: "Customers need to narrow a large set of takeaway options without turning discovery into work.",
     investigation: "Consider the interaction between available filters, sort order, selected filter state and the listing data returned to the interface.",
@@ -102,7 +110,7 @@ function FlowDiagram() {
 export default function Portfolio() {
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [expanded, setExpanded] = useState("01");
+  const [expanded, setExpanded] = useState("00");
   const [copied, setCopied] = useState(false);
   const themeClass = dark ? "theme-dark" : "theme-light";
   const nav = ["Experience", "Investigations", "Systems", "Selected work", "Contact"];
@@ -152,7 +160,7 @@ export default function Portfolio() {
     <section className="section page-wrap" id="experience">
       <SectionLabel n="01">PRODUCTION EXPERIENCE</SectionLabel>
       <div className="experience-grid">
-        <div><p className="overline">2025 — PRESENT · PRODUCT ENGINEERING</p><h2>Working close<br/>to the <em>customer.</em></h2></div>
+        <div><p className="overline">MAY 2026 — PRESENT · PRODUCT ENGINEERING</p><h2>Working close<br/>to the <em>customer.</em></h2></div>
         <div className="experience-body">
           <div className="company-line"><strong>Foodhub</strong><span>Software engineering · Food ordering platform</span></div>
           <p>Working on a live product where customer journeys, application behaviour and operational correctness meet. My work spans React Native, TypeScript and Next.js, with investigations that reach beyond the component layer.</p>
@@ -191,7 +199,7 @@ export default function Portfolio() {
 
     <section className="section page-wrap" id="systems">
       <SectionLabel n="03">SYSTEMS NOTEBOOK</SectionLabel>
-      <div className="section-heading-row"><h2>Think in <em>boundaries.</em></h2><p>A useful mental model is not a collection of boxes. It is understanding what crosses each boundary, what can fail, and who owns the invariant.</p></div>
+      <div className="section-heading-row"><h2>How I think about <em>systems.</em></h2><p>A useful mental model is not a collection of boxes. It is understanding what crosses each boundary, what can fail, and who owns the invariant.</p></div>
       <FlowDiagram/>
       <ArchitectureExplorer/>
       <div className="systems-grid">
