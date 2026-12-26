@@ -119,7 +119,7 @@ export default function Portfolio() {
   return <main className={themeClass}>
     <div className="grain" aria-hidden="true"/>
     <header className="site-header">
-      <a href="#top" className="wordmark" aria-label="Pramithi home">P<span>.</span></a>
+      <a href="#top" className="wordmark" aria-label="Pramithi home">pramithi<span>.</span></a>
       <nav className="desktop-nav" aria-label="Main navigation">
         {nav.map(item => <a key={item} href={`#${item.toLowerCase().replaceAll(" ", "-")}`}>{item}</a>)}
       </nav>
@@ -134,7 +134,7 @@ export default function Portfolio() {
     <section className="hero page-wrap" id="top">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-line"/> PRAMITHI / SOFTWARE ENGINEER · PRODUCT MINDED</div>
-        <h1>I look beneath<br/>the <em>interface.</em></h1>
+        <h1><span>I look beneath</span><span>the <em>interface.</em></span></h1>
         <p className="hero-intro">I’m Pramithi — a software engineer interested in how products behave, how systems connect, and why things break in production.</p>
         <p className="hero-sub">I build with strong frontend foundations, investigate across application layers, and keep moving deeper into backend and systems engineering.</p>
         <div className="hero-links">
@@ -142,13 +142,19 @@ export default function Portfolio() {
           <a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
         </div>
       </div>
-      <div className="hero-art" aria-label="Abstract system map illustration">
-        <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/>
-        <div className="core"><span>PRODUCT</span><strong>↔</strong><span>SYSTEM</span></div>
-        <div className="orbit-node node-a"><Activity size={15}/><span>signals</span></div>
-        <div className="orbit-node node-b"><Database size={15}/><span>data</span></div>
-        <div className="orbit-node node-c"><GitBranch size={15}/><span>logic</span></div>
-        <div className="art-index">FIG 01 / CONNECTED SYSTEMS</div>
+      <div className="hero-art" aria-hidden="true">
+        <div className="hero-coordinate">P / 001</div>
+        <svg className="hero-sculpture" viewBox="0 0 640 640" fill="none">
+          <defs><radialGradient id="sculpture-light"><stop stopColor="#c5e27a" stopOpacity=".20"/><stop offset="1" stopColor="#c5e27a" stopOpacity="0"/></radialGradient></defs>
+          <circle cx="320" cy="320" r="305" fill="url(#sculpture-light)"/>
+          <g className="sculpture-rings">
+            {Array.from({length: 32}, (_, i) => <ellipse key={i} cx="320" cy="320" rx={115+i*3.5} ry={205-i*2} transform={`rotate(${i*5.625} 320 320)`} stroke="currentColor" strokeWidth={i%4===0?1.3:.6} opacity={.18+i*.018}/>)}
+          </g>
+          <circle cx="320" cy="320" r="265" stroke="currentColor" strokeDasharray="1 10" opacity=".45"/>
+          <path d="M320 30V610M30 320H610" stroke="currentColor" opacity=".15"/>
+          <circle cx="320" cy="320" r="4" fill="currentColor"/>
+        </svg>
+        <span className="art-index">FIG 01 / CONNECTED SYSTEMS</span>
       </div>
       <div className="hero-foot"><span>BASED IN INDIA</span><span>BUILDING · INVESTIGATING · LEARNING</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
