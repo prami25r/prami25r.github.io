@@ -5,7 +5,7 @@ import ArchitectureExplorer from "./portfolio/ArchitectureExplorer";
 import ContributionTimeline from "./portfolio/ContributionTimeline";
 import {
   ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Sun, Moon,
-  Activity, Layers3, GitBranch, Database, Smartphone, Workflow,
+  Activity, Layers3, Database, Smartphone, Workflow,
   Search, ShieldCheck, ChevronDown, ExternalLink
 } from "lucide-react";
 
