@@ -69,3 +69,7 @@
   .contribution-row{grid-template-columns:1fr;gap:10px}
   .contribution-meta{flex-direction:row;align-items:center;justify-content:space-between}
 }
+
+/* Prevent mid-width flow overflow and preserve readable narrow layouts. */
+@media (min-width:651px) and (max-width:900px){.flow-nodes{flex-wrap:wrap}.hero-art{min-width:0}.hero h1{font-size:clamp(46px,7vw,80px)}}
+@media(max-width:380px){.hero-links{flex-wrap:wrap;gap:14px}.company-line{flex-wrap:wrap}.systems-grid{grid-template-columns:1fr}.architecture-layers button{padding:9px}}
