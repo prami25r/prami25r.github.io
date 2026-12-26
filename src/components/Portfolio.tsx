@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from "react";
+import ArchitectureExplorer from "./portfolio/ArchitectureExplorer";
+import ContributionTimeline from "./portfolio/ContributionTimeline";
 import {
   ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Sun, Moon,
   Activity, Layers3, GitBranch, Database, Smartphone, Workflow,
@@ -116,14 +118,14 @@ export default function Portfolio() {
       <div className="header-actions">
         <button className="icon-button" onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>{dark ? <Sun size={17}/> : <Moon size={17}/>}</button>
         <a className="availability" href="#contact"><span/> OPEN TO CONVERSATIONS</a>
-        <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
+        <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X/> : <Menu/>}</button>
       </div>
     </header>
     {menuOpen && <nav className="mobile-nav">{nav.map(item => <a onClick={closeMenu} key={item} href={`#${item.toLowerCase().replaceAll(" ", "-")}`}>{item}</a>)}</nav>}
 
     <section className="hero page-wrap" id="top">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="eyebrow-line"/> SOFTWARE ENGINEER · PRODUCT MINDED</div>
+        <div className="eyebrow"><span className="eyebrow-line"/> PRAMITHI / SOFTWARE ENGINEER · PRODUCT MINDED</div>
         <h1>I look beneath<br/>the <em>interface.</em></h1>
         <p className="hero-intro">I’m Pramithi — a software engineer interested in how products behave, how systems connect, and why things break in production.</p>
         <p className="hero-sub">I build with strong frontend foundations, investigate across application layers, and keep moving deeper into backend and systems engineering.</p>
@@ -191,6 +193,7 @@ export default function Portfolio() {
       <SectionLabel n="03">SYSTEMS NOTEBOOK</SectionLabel>
       <div className="section-heading-row"><h2>Think in <em>boundaries.</em></h2><p>A useful mental model is not a collection of boxes. It is understanding what crosses each boundary, what can fail, and who owns the invariant.</p></div>
       <FlowDiagram/>
+      <ArchitectureExplorer/>
       <div className="systems-grid">
         <div><span>01 / API DESIGN</span><h3>Contracts before components.</h3><p>Define inputs, outputs, errors, authorization and compatibility expectations before a client depends on a response shape.</p></div>
         <div><span>02 / DATA MODELLING</span><h3>Model the invariant.</h3><p>Choose entities and relationships around real product rules. Consider uniqueness, consistency, query patterns and lifecycle.</p></div>
@@ -225,7 +228,7 @@ export default function Portfolio() {
     <section className="section section-alt" id="selected-work">
       <div className="page-wrap">
         <SectionLabel n="06">SELECTED WORK & OPEN SOURCE</SectionLabel>
-        <div className="section-heading-row"><h2>Work worth<br/><em>looking into.</em></h2><p>A small selection of public repositories. The write-ups will become more specific as code, authorship and contribution history are reviewed.</p></div>
+        <div className="section-heading-row"><h2>Work worth<br/><em>looking into.</em></h2><p>Explore selected projects and verified contributions spanning AI infrastructure, backend reliability and developer tooling.</p></div>
         <div className="project-grid">
           {projects.map(p => <article className="project-card" key={p.number}>
             <div className="project-card-top"><span>{p.type}</span><span>{p.number}</span></div>
@@ -234,6 +237,7 @@ export default function Portfolio() {
             <a href={p.href} target="_blank" rel="noreferrer">Inspect repository <ArrowUpRight size={15}/></a>
           </article>)}
         </div>
+        <ContributionTimeline/>
         <div className="github-band"><Github size={22}/><div><strong>More code, issues and discussions</strong><p>Explore the public GitHub profile and contribution history.</p></div><a href={github} target="_blank" rel="noreferrer">Open GitHub <ExternalLink size={14}/></a></div>
       </div>
     </section>
