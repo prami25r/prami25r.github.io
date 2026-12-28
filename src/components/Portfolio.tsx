@@ -108,7 +108,7 @@ function FlowDiagram() {
 }
 
 export default function Portfolio() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded, setExpanded] = useState("00");
   const [copied, setCopied] = useState(false);
@@ -117,7 +117,7 @@ export default function Portfolio() {
   const closeMenu = () => setMenuOpen(false);
 
   return <main className={themeClass}>
-    <div className="grain" aria-hidden="true"/>
+    <a href="#experience" className="skip-link">Skip to experience</a><div className="reading-progress" aria-hidden="true"/>
     <header className="site-header">
       <a href="#top" className="wordmark" aria-label="Pramithi home">pramithi<span>.</span></a>
       <nav className="desktop-nav" aria-label="Main navigation">
@@ -134,7 +134,7 @@ export default function Portfolio() {
     <section className="hero page-wrap" id="top">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-line"/> PRAMITHI / SOFTWARE ENGINEER · PRODUCT MINDED</div>
-        <h1><span>I look beneath</span><span>the <em>interface.</em></span></h1>
+        <h1><span>Pramithi<span className="name-dot">.</span></span></h1><h2 className="hero-statement">I look beneath<br/>the interface.</h2>
         <p className="hero-intro">I’m Pramithi — a software engineer interested in how products behave, how systems connect, and why things break in production.</p>
         <p className="hero-sub">I build with strong frontend foundations, investigate across application layers, and keep moving deeper into backend and systems engineering.</p>
         <div className="hero-links">
@@ -143,18 +143,19 @@ export default function Portfolio() {
         </div>
       </div>
       <div className="hero-art" aria-hidden="true">
-        <div className="hero-coordinate">P / 001</div>
-        <svg className="hero-sculpture" viewBox="0 0 640 640" fill="none">
-          <defs><radialGradient id="sculpture-light"><stop stopColor="#c5e27a" stopOpacity=".20"/><stop offset="1" stopColor="#c5e27a" stopOpacity="0"/></radialGradient></defs>
-          <circle cx="320" cy="320" r="305" fill="url(#sculpture-light)"/>
+        <svg className="hero-sculpture" viewBox="0 0 720 700" fill="none">
+          <defs>
+            <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffdbff"/><stop offset=".32" stopColor="#a698ff"/><stop offset=".62" stopColor="#4930d4"/><stop offset="1" stopColor="#160c68"/></linearGradient>
+            <radialGradient id="orb-light"><stop stopColor="#ffbded"/><stop offset=".55" stopColor="#7860ff"/><stop offset="1" stopColor="#302193"/></radialGradient>
+          </defs>
           <g className="sculpture-rings">
-            {Array.from({length: 32}, (_, i) => <ellipse key={i} cx="320" cy="320" rx={115+i*3.5} ry={205-i*2} transform={`rotate(${i*5.625} 320 320)`} stroke="currentColor" strokeWidth={i%4===0?1.3:.6} opacity={.18+i*.018}/>)}
+            {Array.from({length:54},(_,i)=>{const t=i/53;const x=360+155*Math.sin(t*Math.PI*2),y=110+475*t;return <ellipse key={i} cx={x} cy={y} rx={130+45*Math.sin(t*Math.PI)} ry={44+18*Math.cos(t*Math.PI*2)} transform={`rotate(${-38+76*t} ${x} ${y})`} fill="url(#ribbon)" stroke="#d7cbff" strokeWidth=".75"/>;})}
           </g>
-          <circle cx="320" cy="320" r="265" stroke="currentColor" strokeDasharray="1 10" opacity=".45"/>
-          <path d="M320 30V610M30 320H610" stroke="currentColor" opacity=".15"/>
-          <circle cx="320" cy="320" r="4" fill="currentColor"/>
+          <circle cx="533" cy="141" r="58" fill="url(#orb-light)"/>
+          <circle cx="126" cy="512" r="23" fill="#ff713d"/>
+          <path d="M64 85H130M97 52V118M600 550H664M632 518V582" stroke="#f4eaff" strokeWidth="2"/>
         </svg>
-        <span className="art-index">FIG 01 / CONNECTED SYSTEMS</span>
+        <div className="art-index">01 / FORM IN MOTION</div>
       </div>
       <div className="hero-foot"><span>BASED IN INDIA</span><span>BUILDING · INVESTIGATING · LEARNING</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
@@ -245,7 +246,7 @@ export default function Portfolio() {
         <div className="section-heading-row"><h2>Work worth<br/><em>looking into.</em></h2><p>Explore selected projects and verified contributions spanning AI infrastructure, backend reliability and developer tooling.</p></div>
         <div className="project-grid">
           {projects.map(p => <article className="project-card" key={p.number}>
-            <div className="project-card-top"><span>{p.type}</span><span>{p.number}</span></div>
+            <div className="project-card-top"><span>{p.type}</span><span>{p.number}</span></div><div className={"project-poster poster-"+p.number} aria-hidden="true"><span>{p.number === "01" ? "↗" : p.number === "02" ? "✳" : "◎"}</span><small>{p.number} / FIELD NOTES</small></div>
             <h3>{p.title}</h3><p>{p.description}</p><div className="project-stack">{p.stack}</div>
             <p className="project-note">{p.note}</p>
             <a href={p.href} target="_blank" rel="noreferrer">Inspect repository <ArrowUpRight size={15}/></a>
@@ -267,6 +268,6 @@ export default function Portfolio() {
       <p className="fine-print">Email and resume will be added when provided. No placeholder contact details are published.</p>
     </section>
 
-    <footer className="site-footer page-wrap"><a href="#top" className="wordmark">P<span>.</span></a><span>BUILT WITH CURIOSITY · {new Date().getFullYear()}</span><a href={github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></footer>
+    <footer className="site-footer page-wrap"><a href="#top" className="wordmark">pramithi<span>.</span></a><span>BUILT WITH CURIOSITY · {new Date().getFullYear()}</span><a href={github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a></footer>
   </main>;
 }
