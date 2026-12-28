@@ -17,7 +17,7 @@ export default function MotionShell({ children }: { children: ReactNode }) {
         .from(q('.hero-art'),{clipPath:'inset(12% 12% 12% 12% round 100px)',opacity:0,duration:1.1},0);
       gsap.to(q('.reading-progress'),{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
       if(conditions.desktop) {
-        gsap.to(q('.hero-sculpture'),{y:36,rotation:-8,scale:1.08,ease:'none',scrollTrigger:{trigger:q('.hero')[0],start:'top top',end:'bottom top',scrub:1}});
+        gsap.to(q('.hero-sculpture'),{y:8,ease:'none',scrollTrigger:{trigger:q('.hero')[0],start:'top top',end:'bottom top',scrub:1}});
         q('.project-poster').forEach(el=>gsap.from(el,{clipPath:'inset(12% 8% 12% 8% round 20px)',duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
       }
     });
