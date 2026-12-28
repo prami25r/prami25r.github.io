@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ArchitectureExplorer from "./portfolio/ArchitectureExplorer";
+import InteractiveHero from "./portfolio/InteractiveHero";
 import ContributionTimeline from "./portfolio/ContributionTimeline";
 import {
   ArrowDownRight, ArrowUpRight, Github, Mail, Menu, X, Sun, Moon,
@@ -134,7 +135,7 @@ export default function Portfolio() {
     <section className="hero page-wrap" id="top">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-line"/> PRAMITHI / SOFTWARE ENGINEER · PRODUCT MINDED</div>
-        <h1><span>Pramithi<span className="name-dot">.</span></span></h1><h2 className="hero-statement">I look beneath<br/>the interface.</h2>
+        <h1><span>Pramithi<span className="name-dot">.</span></span></h1><h2 className="hero-statement">I look beneath<br/><em>the interface.</em></h2>
         <p className="hero-intro">I’m Pramithi — a software engineer interested in how products behave, how systems connect, and why things break in production.</p>
         <p className="hero-sub">I build with strong frontend foundations, investigate across application layers, and keep moving deeper into backend and systems engineering.</p>
         <div className="hero-links">
@@ -142,21 +143,7 @@ export default function Portfolio() {
           <a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
         </div>
       </div>
-      <div className="hero-art" aria-hidden="true">
-        <svg className="hero-sculpture" viewBox="0 0 720 700" fill="none">
-          <defs>
-            <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffdbff"/><stop offset=".32" stopColor="#a698ff"/><stop offset=".62" stopColor="#4930d4"/><stop offset="1" stopColor="#160c68"/></linearGradient>
-            <radialGradient id="orb-light"><stop stopColor="#ffbded"/><stop offset=".55" stopColor="#7860ff"/><stop offset="1" stopColor="#302193"/></radialGradient>
-          </defs>
-          <g className="sculpture-rings">
-            {Array.from({length:54},(_,i)=>{const t=i/53;const x=360+155*Math.sin(t*Math.PI*2),y=110+475*t;return <ellipse key={i} cx={x} cy={y} rx={130+45*Math.sin(t*Math.PI)} ry={44+18*Math.cos(t*Math.PI*2)} transform={`rotate(${-38+76*t} ${x} ${y})`} fill="url(#ribbon)" stroke="#d7cbff" strokeWidth=".75"/>;})}
-          </g>
-          <circle cx="533" cy="141" r="58" fill="url(#orb-light)"/>
-          <circle cx="126" cy="512" r="23" fill="#ff713d"/>
-          <path d="M64 85H130M97 52V118M600 550H664M632 518V582" stroke="#f4eaff" strokeWidth="2"/>
-        </svg>
-        <div className="art-index">01 / FORM IN MOTION</div>
-      </div>
+      <InteractiveHero/>
       <div className="hero-foot"><span>BASED IN INDIA</span><span>BUILDING · INVESTIGATING · LEARNING</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
